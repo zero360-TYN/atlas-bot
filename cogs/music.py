@@ -2,24 +2,27 @@ import asyncio
 from collections import deque
 import discord
 from discord import app_commands
-from discord.ext import commands
+from discord.ext import commands, tasks
 import yt_dlp
 import imageio_ffmpeg
 import os
+from dotenv import load_dotenv
+load_dotenv()
 FFMPEG = imageio_ffmpeg.get_ffmpeg_exe()
+proxy_url = os.getenv('PROXY_URL')
 
 YTDL_OPTIONS ={
     'format': 'bestaudio[ext=m4a]/bestaudio[protocol^=http]/bestaudio/best',
     'noplaylist': True,
     'quiet': True,
     'default_search': 'ytsearch',
-    "cookiefile": "cookies.txt" if os.path.exists("cookies.txt") else None
+    "proxy": proxy_url
 }
 YTDL_FLAT_OPTIONS ={
     'extract_flat': True,      
     'quiet': True,
     'default_search': 'ytsearch',
-    "cookiefile": "cookies.txt" if os.path.exists("cookies.txt") else None
+    "proxy": proxy_url
 }
 
 FFMPEG_OPTIONS = {
@@ -41,6 +44,35 @@ class Music(commands.Cog):
         self.bot = bot
         self.queues: dict[int, deque] = {}
         self.current_track: dict[int, dict] = {}
+
+        self.idle_counts: dict[int, int] = {}
+        self.auto_leave_loop.start()
+
+    def cog_unload(self):
+        self.auto_leave_loop.cancel()
+    
+    @tasks.loop(seconds=30)
+    async def auto_leave_loop(self):
+        for voice_client in list(self.bot.voice_clients):
+            try:
+                guild = voice_client.guild
+                queue = self.get_queue(guild.id)
+                has_human = bool(voice_client.channel) and any(not m.bot for m in voice_client.channel.members)
+
+                if has_human and (voice_client.is_playing() or voice_client.is_paused() or queue):
+                    self.idle_count.pop(guild.id,None)
+                    continue
+                count = self.idle_count.get(guild.id,0) + 1
+                self.idle_counts[guild.id] = count
+
+                if count >= 10:
+                    queue.clear()
+                    self.current_track.pop(guild.id, None)
+                    self.idle_counts.pop(guild.id, None)
+                    voice_client.stop()
+                    await voice_client.disconnect()
+            except Exception as e:
+                print(f"[[Music] auto leave loop] Error: {e}")
 
     def get_queue(self,guild_id: int) -> deque:
         if guild_id not in self.queues:

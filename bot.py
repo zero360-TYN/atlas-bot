@@ -9,6 +9,7 @@ from dotenv import load_dotenv
 
 load_dotenv()
 TOKEN = os.getenv('DISCORD_TOKEN')
+IS_DEV = os.getenv('IS_DEV')
 
 handler = logging.FileHandler(filename='discord.log',encoding='utf-8',mode= 'w')
 intents = discord.Intents.default()

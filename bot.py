@@ -9,13 +9,16 @@ from dotenv import load_dotenv
 
 load_dotenv()
 TOKEN = os.getenv('DISCORD_TOKEN')
-IS_DEV = os.getenv('IS_DEV')
+IS_DEV = os.getenv('IS_DEV',"False").lower() == 'true'
 
-handler = logging.FileHandler(filename='discord.log',encoding='utf-8',mode= 'w')
+if not TOKEN:
+    raise ValueError("Error: \"DISCORD_TOKEN\" was not found in the environment variables or in .env")
+
+
 intents = discord.Intents.default()
 intents.message_content = True
 intents.members = True
-intents.presences = True
+# intents.presences = True
 
 class init_Bot(commands.Bot):
     def __init__(self):
@@ -31,4 +34,10 @@ class init_Bot(commands.Bot):
         print(f"{self.user.name} is running...")
 
 bot = init_Bot()
-bot.run(TOKEN,log_handler=handler, log_level=logging.DEBUG)
+if IS_DEV:
+    # dev
+    handler = logging.FileHandler(filename='discord.log',encoding='utf-8',mode= 'w')
+    bot.run(TOKEN,log_handler=handler, log_level=logging.DEBUG)
+else:
+    #prod
+    bot.run(TOKEN,log_level=logging.INFO)

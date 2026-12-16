@@ -1,7 +1,10 @@
 import os
 import discord
 import logging
+from discord.app_commands.tree import CommandTree
 from discord.ext import commands
+from discord.ext.commands.bot import _default
+from discord.utils import MISSING
 from dotenv import load_dotenv
 
 load_dotenv()
@@ -9,12 +12,22 @@ TOKEN = os.getenv('DISCORD_TOKEN')
 
 handler = logging.FileHandler(filename='discord.log',encoding='utf-8',mode= 'w')
 intents = discord.Intents.default()
-intents.all = True
+intents.message_content = True
+intents.members = True
+intents.presences = True
 
-bot = commands.Bot(command_prefix='!', intents=intents) 
+class init_Bot(commands.Bot):
+    def __init__(self):
+        super().__init__(command_prefix='!',intents=intents)
 
-@bot.event
-async def on_ready():
-    print(f"ALTAS is running...")
+    async def setup_hook(self):
+        await self.load_extension('cogs.music')
+        await self.load_extension('cogs.general')
+        await self.tree.sync()
+        print('extension loaded...')
 
+    async def on_ready(self):
+        print(f"{self.user.name} is running...")
+
+bot = init_Bot()
 bot.run(TOKEN,log_handler=handler, log_level=logging.DEBUG)

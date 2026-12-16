@@ -5,19 +5,21 @@ from discord import app_commands
 from discord.ext import commands
 import yt_dlp
 import imageio_ffmpeg
-
+import os
 FFMPEG = imageio_ffmpeg.get_ffmpeg_exe()
 
 YTDL_OPTIONS ={
     'format': 'bestaudio[ext=m4a]/bestaudio[protocol^=http]/bestaudio/best',
     'noplaylist': True,
     'quiet': True,
-    'default_search': 'ytsearch'
+    'default_search': 'ytsearch',
+    "cookiefile": "cookies.txt" if os.path.exists("cookies.txt") else None
 }
 YTDL_FLAT_OPTIONS ={
     'extract_flat': True,      
     'quiet': True,
     'default_search': 'ytsearch',
+    "cookiefile": "cookies.txt" if os.path.exists("cookies.txt") else None
 }
 
 FFMPEG_OPTIONS = {

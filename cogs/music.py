@@ -27,14 +27,14 @@ YTDL_FLAT_OPTIONS ={
 
 FFMPEG_OPTIONS = {
     'before_options': (
+        f'-http_proxy {proxy_url} '
         '-reconnect 1 '
-        '-reconnect_streamed 1 '
         '-reconnect_streamed 1 '
         '-reconnect_on_http_error 4xx,5xx ' 
         '-reconnect_delay_max 5 '
         '-user_agent "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"'
     ),
-    'options': '-vn'
+    'options': '-vn -b:a 96k'
 }
 
 ytdl = yt_dlp.YoutubeDL(YTDL_OPTIONS)
@@ -60,9 +60,9 @@ class Music(commands.Cog):
                 has_human = bool(voice_client.channel) and any(not m.bot for m in voice_client.channel.members)
 
                 if has_human and (voice_client.is_playing() or voice_client.is_paused() or queue):
-                    self.idle_count.pop(guild.id,None)
+                    self.idle_counts.pop(guild.id,None)
                     continue
-                count = self.idle_count.get(guild.id,0) + 1
+                count = self.idle_counts.get(guild.id,0) + 1
                 self.idle_counts[guild.id] = count
 
                 if count >= 10:

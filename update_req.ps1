@@ -11,7 +11,7 @@ Write-Host "Exporting dependencies from .venv..." -ForegroundColor Cyan
 # Freeze dependencies and append Python >= 3.13 environment marker to audioop-lts
 $packages = & $pipPath freeze --no-cache-dir | ForEach-Object {
     if ($_ -match "^audioop-lts==") {
-        "$_ ; python_version >= `"3.13`""
+        "${_}; python_version >= `"3.13`""
     } else {
         $_
     }

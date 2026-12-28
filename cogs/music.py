@@ -9,28 +9,24 @@ import os
 from dotenv import load_dotenv
 load_dotenv()
 FFMPEG = imageio_ffmpeg.get_ffmpeg_exe()
-proxy_url = os.getenv('PROXY_URL')
 
-YTDL_OPTIONS ={
-    'format': 'bestaudio[ext=m4a]/bestaudio[protocol^=http]/bestaudio/best',
+YTDL_OPTIONS = {
+    'format': 'bestaudio[ext=mp3]/bestaudio[protocol^=http]/bestaudio/best',
     'noplaylist': True,
     'quiet': True,
-    'default_search': 'ytsearch',
-    "proxy": proxy_url
+    'default_search': 'scsearch',
 }
-YTDL_FLAT_OPTIONS ={
-    'extract_flat': True,      
+YTDL_FLAT_OPTIONS = {
+    'extract_flat': True,
     'quiet': True,
-    'default_search': 'ytsearch',
-    "proxy": proxy_url
+    'default_search': 'scsearch',
 }
 
 FFMPEG_OPTIONS = {
     'before_options': (
-        # f'-http_proxy {proxy_url} '
         '-reconnect 1 '
         '-reconnect_streamed 1 '
-        '-reconnect_on_http_error 4xx,5xx ' 
+        '-reconnect_on_http_error 4xx,5xx '
         '-reconnect_delay_max 5 '
         '-user_agent "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"'
     ),

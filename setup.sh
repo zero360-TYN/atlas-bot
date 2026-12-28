@@ -27,8 +27,7 @@ echo "=== 4.check .env configuration file ==="
 if [ ! -f ".env" ]; then
     echo "info: No .env file was found,an empty template has been generated for you. Please fill in later."
     echo "DISCORD_TOKEN=your_token_here" > .env
-    echo "IS_DEV=FALSE" > .env
-    echo "PROXY_URL=IP_ADDRESS" > .env
+    echo "IS_DEV=FALSE" >> .env
 fi
 
 echo "=== 5.Configuring a systemd Background Daemon (Automatic Restart on Crash + Startup) ==="

@@ -27,7 +27,7 @@ YTDL_FLAT_OPTIONS ={
 
 FFMPEG_OPTIONS = {
     'before_options': (
-        f'-http_proxy {proxy_url} '
+        # f'-http_proxy {proxy_url} '
         '-reconnect 1 '
         '-reconnect_streamed 1 '
         '-reconnect_on_http_error 4xx,5xx ' 

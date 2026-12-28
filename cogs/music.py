@@ -138,7 +138,7 @@ class Music(commands.Cog):
         if "youtube.com/watch" in url_or_text and "&list=" in url_or_text:
             url_or_text = url_or_text.split("&list=")[0]
         if not url_or_text.startswith(("http://", "https://")):
-            url_or_text = f"ytsearch1:{url_or_text}"
+            url_or_text = f"scsearch1:{url_or_text}"
         
         loop = asyncio.get_running_loop()
         try:
@@ -156,10 +156,8 @@ class Music(commands.Cog):
             raw_url = result.get("webpage_url") or result.get("url")
             if raw_url and raw_url.startswith("http"):
                 fixed_url = raw_url
-            elif result.get("id") and len(result["id"]) == 11:
-                fixed_url = f"https://www.youtube.com/watch?v={result['id']}"
             else:
-                return await interaction.followup.send("Unable to retrieve a valid video link")
+                return await interaction.followup.send("Unable to retrieve a valid audio link")
 
             audio = {
                 "title": result.get("title","Unknown Title"), 

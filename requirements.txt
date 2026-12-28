@@ -3,6 +3,7 @@ aiohttp==3.14.5
 aiosignal==1.4.0
 attrs==26.1.0
 audioop-lts==0.2.2; python_version >= "3.13"
+bgutil-ytdlp-pot-provider==2.0.2
 brotli==1.2.1
 certifi==2026.11.20
 cffi==2.1.1
